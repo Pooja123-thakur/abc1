@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>France Schengen Visa — Application Form</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#002D72;--navy2:#003FA6;--navylt:#E8EEFA;--gold:#D4A017;--goldlt:#FBF4E3;--border:#E2E6EF;--bg:#F6F7FB;--text:#1A1D2E;--muted:#6B7280;--hint:#9CA3AF;--red:#D1303A;--green:#0F6E56;--greenlt:#E1F5EE}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px}
+.wrap{width:100%;max-width:900px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+/* TOP NAV */
+.topbar{background:var(--navy);padding:0 32px}
+.topbar-inner{display:flex;align-items:center;gap:12px;padding:14px 0 0}
+.flag-chip{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 7px;background:rgba(255,255,255,.1);border-radius:7px}
+.flag-chip span{font-size:12px;font-weight:700;color:#fff}
+.appname{font-size:13px;font-weight:700;color:#fff}
+.appsub{font-size:11px;color:rgba(255,255,255,.45);margin-left:3px}
+.pct-lbl{font-size:11px;color:rgba(255,255,255,.5);margin-left:auto}
+.steps-bar{display:flex;align-items:flex-end;padding-top:18px}
+.sconn{width:16px;height:1px;background:rgba(255,255,255,.18);align-self:center;margin-bottom:10px;flex-shrink:0}
+.stab{display:flex;align-items:center;gap:7px;cursor:pointer;padding:9px 16px 0;border-radius:8px 8px 0 0;background:transparent;border:none;transition:background .15s}
+.stab.active{background:#fff}
+.stab.done .snum{background:#EFC050;border-color:#EFC050;color:var(--navy)}
+.stab.active .snum{background:#fff;border-color:#fff;color:var(--navy)}
+.snum{width:21px;height:21px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);flex-shrink:0;transition:all .2s}
+.slbl{font-size:11px;font-weight:500;color:rgba(255,255,255,.4);padding-bottom:9px;white-space:nowrap}
+.stab.active .slbl{color:var(--navy);font-weight:700}
+.stab.done .slbl{color:rgba(255,255,255,.65)}
+.pbar{height:3px;background:rgba(255,255,255,.12)}
+.pfill{height:100%;background:#EFC050;transition:width .3s}
+/* FORM BODY */
+.fbody{padding:28px 36px 22px;min-height:440px}
+.tab-head{margin-bottom:22px}
+.tab-title{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.tab-sub{font-size:12px;color:var(--muted);line-height:1.5}
+.already{display:inline-flex;align-items:center;gap:6px;background:var(--greenlt);border:0.5px solid #5DCAA5;border-radius:6px;padding:5px 10px;font-size:11px;color:#085041;margin-bottom:18px}
+.sec{margin-bottom:24px}
+.slabel{font-size:10px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.9px;padding-bottom:9px;border-bottom:0.5px solid var(--border);margin-bottom:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gf{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:12px;font-weight:700;color:var(--text)}
+.f .hint{font-size:11px;color:var(--hint);margin-top:-2px}
+.req{color:var(--red)}
+input,select{padding:10px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;color:var(--text);background:#FAFBFD;outline:none;width:100%;transition:border .15s;font-family:inherit}
+input:focus,select:focus{border-color:var(--navy2);background:#fff;box-shadow:0 0 0 3px rgba(0,63,166,.07)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath fill='%236B7280' d='M5.5 7.5L1 2.5h9z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{padding:7px 16px;border:1.5px solid var(--border);border-radius:9px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s;background:#FAFBFD}
+.pill.on{border-color:var(--navy);color:var(--navy);background:var(--navylt);font-weight:700}
+.cards{display:flex;flex-direction:column;gap:9px}
+.chkcard{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;background:#FAFBFD;transition:all .15s}
+.chkcard.on{border-color:var(--navy);background:var(--navylt)}
+.cbox{width:17px;height:17px;border-radius:4px;border:1.5px solid #C4CADC;background:#fff;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.chkcard.on .cbox{background:var(--navy);border-color:var(--navy)}
+.ctitle{font-size:13px;font-weight:600;color:var(--text)}
+.chkcard.on .ctitle{color:var(--navy)}
+.chint{font-size:11px;color:var(--hint);margin-top:2px}
+.reveal{border:1.5px dashed var(--border);border-radius:10px;padding:16px;margin-top:12px;background:#FAFBFD}
+.info{background:var(--goldlt);border:1px solid #EFC050;border-radius:9px;padding:10px 13px;font-size:12px;color:#633806;display:flex;gap:9px;align-items:flex-start;line-height:1.5;margin-bottom:16px}
+.hidden{display:none!important}
+/* FOOTER */
+.foot{padding:18px 36px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:#fff}
+.fhint{font-size:12px;color:var(--hint)}
+.fbtns{display:flex;gap:9px;align-items:center}
+.btn-save{font-size:12px;color:var(--muted);background:none;border:none;text-decoration:underline;cursor:pointer;font-family:inherit}
+.btn-back{padding:9px 20px;border:1.5px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-back:hover{border-color:var(--navy);color:var(--navy)}
+.btn-next{padding:9px 24px;border:none;border-radius:9px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn-next:hover{background:var(--navy2)}
+.btn-sub{padding:9px 24px;border:none;border-radius:9px;background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.dob3{display:grid;grid-template-columns:72px 80px 100px;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="formwrap">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="flag-chip"><span>🇫🇷 France Schengen Visa</span></div>
+      <span class="appname">Application details</span>
+      <span class="appsub">— Complete remaining sections</span>
+      <span class="pct-lbl" id="pctlbl">Step 1 of 6</span>
+    </div>
+    <div class="steps-bar" id="sbar">
+      <div class="stab active" data-t="0" onclick="goTab(0)"><div class="snum" id="sn0">1</div><span class="slbl">Visa &amp; travel</span></div>
+      <div class="sconn"></div>
+      <div class="stab" data-t="1" onclick="goTab(1)"><div class="snum" id="sn1">2</div><span class="slbl">Identity extras</span></div>
+      <div class="sconn"></div>
+      <div class="stab" data-t="2" onclick="goTab(2)"><div class="snum" id="sn2">3</div><span class="slbl">Employment</span></div>
+      <div class="sconn"></div>
+      <div class="stab" data-t="3" onclick="goTab(3)"><div class="snum" id="sn3">4</div><span class="slbl">Family links</span></div>
+      <div class="sconn"></div>
+      <div class="stab" data-t="4" onclick="goTab(4)"><div class="snum" id="sn4">5</div><span class="slbl">Visa history</span></div>
+      <div class="sconn"></div>
+      <div class="stab" data-t="5" onclick="goTab(5)"><div class="snum" id="sn5">6</div><span class="slbl">Stay &amp; funds</span></div>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+  </div>
+
+  <div class="fbody" id="fbody">
+
+    <!-- TAB 0 -->
+    <div id="tab0">
+      <div class="tab-head"><div class="tab-title">Visa &amp; travel details</div><div class="tab-sub">Passport type, visa category, submission city, itinerary and purpose — not captured in the booking step.</div></div>
+      <div class="already">✓ Already saved: name, DOB, nationality, passport no., issue &amp; expiry dates, gender, email, phone, country of residence, trip dates, Schengen country</div>
+      <div class="sec">
+        <div class="slabel">Passport &amp; document</div>
+        <div class="g2">
+          <div class="f"><label>Passport type <span class="req">*</span></label><span class="hint">Confirm the type of travel document</span><select><option value="">Select type</option><option>Ordinary passport</option><option>Diplomatic passport</option><option>Official / Service passport</option><option>Special passport</option><option>Laissez-passer</option><option>Other</option></select></div>
+          <div class="f"><label>Issuing authority (country) <span class="req">*</span></label><span class="hint">Country that issued your passport</span><select><option value="">Select</option><option selected>India</option><option>Bangladesh</option><option>Nepal</option><option>Pakistan</option><option>Sri Lanka</option><option>UAE</option><option>UK</option><option>Other</option></select></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="slabel">Visa type &amp; submission</div>
+        <div class="g2">
+          <div class="f"><label>Visa type requested <span class="req">*</span></label><select><option value="">Select</option><option>Airport transit (A)</option><option>Short stay (C) — 1 to 30 days</option><option>Short stay (C) — 31 to 90 days</option></select></div>
+          <div class="f"><label>VFS / consulate city <span class="req">*</span></label><span class="hint">City where you will submit your application</span><select><option selected>New Delhi</option><option>Mumbai</option><option>Kolkata</option><option>Chennai</option><option>Hyderabad</option><option>Bangalore</option><option>Ahmedabad</option><option>Chandigarh</option><option>Dhaka</option><option>Kathmandu</option><option>Karachi</option><option>Colombo</option></select></div>
+          <div class="f"><label>Number of entries requested <span class="req">*</span></label><select><option>1 entry</option><option>2 entries</option><option>Multiple entries</option></select></div>
+          <div class="f"><label>Trips to France planned this year <span class="req">*</span></label><span class="hint">Including this one</span><input type="number" placeholder="e.g. 1" min="1" max="10"></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="slabel">Purpose of visit</div>
+        <div class="g2">
+          <div class="f"><label>Trip category <span class="req">*</span></label><select><option value="">Select</option><option>Family or private visit</option><option>Tourism</option><option>Business</option><option>Study / Research</option><option>Cultural / Sports / Religious event</option><option>Official visit</option><option>Medical</option><option>Transit</option><option>Other</option></select></div>
+          <div class="f"><label>Main purpose of stay <span class="req">*</span></label><select><option value="">Select</option><option>Family visit</option><option>Tourism / Holiday</option><option>Business</option><option>Study</option><option>Medical</option><option>Cultural / Sports event</option><option>Official visit</option><option>Transit</option><option>Other</option></select></div>
+          <div class="f"><label>Secondary purpose <span style="font-weight:400;color:var(--hint)">(optional)</span></label><select><option>None</option><option>Tourism</option><option>Business</option><option>Family visit</option><option>Medical</option><option>Study</option><option>Cultural / Sports</option><option>Transit</option></select></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="slabel">Multi-country travel</div>
+        <div class="f gf" style="margin-bottom:14px"><label>Will you also visit other Schengen states during this trip? <span class="req">*</span></label><span class="hint">Even for a few hours in transit</span><div class="pills" style="margin-top:7px"><div class="pill" onclick="tpill(this,'os','show')">Yes, I will</div><div class="pill on" onclick="tpill(this,'os','hide')">No, France only</div></div></div>
+        <div id="os" class="hidden g2">
+          <div class="f"><label>Other Schengen state(s) <span class="req">*</span></label><select><option value="">Select</option><option>Austria</option><option>Belgium</option><option>Czech Republic</option><option>Denmark</option><option>Germany</option><option>Greece</option><option>Hungary</option><option>Italy</option><option>Luxembourg</option><option>Netherlands</option><option>Norway</option><option>Poland</option><option>Portugal</option><option>Spain</option><option>Sweden</option><option>Switzerland</option></select></div>
+          <div class="f"><label>Member state of first entry <span class="req">*</span></label><select><option value="">Select</option><option>France</option><option>Germany</option><option>Italy</option><option>Spain</option><option>Netherlands</option><option>Belgium</option><option>Austria</option><option>Switzerland</option></select></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1 -->
+    <div id="tab1" class="hidden">
+      <div class="tab-head"><div class="tab-title">Identity extras</div><div class="tab-sub">Additional fields required by the French consulate — not already in your traveler profile.</div></div>
+      <div class="already">✓ Already saved: first name, last name, DOB, place of birth, nationality, gender, passport details, email, phone</div>
+      <div class="sec">
+        <div class="slabel">Additional identity fields</div>
+        <div class="g2">
+          <div class="f"><label>Marital status <span class="req">*</span></label><select><option value="">Select</option><option>Single</option><option>Married</option><option>Widowed</option><option>Divorced</option><option>Separated</option><option>Registered partnership</option></select></div>
+          <div class="f"><label>Country of birth <span class="req">*</span></label><select><option value="">Select</option><option selected>India</option><option>Bangladesh</option><option>Nepal</option><option>Pakistan</option><option>Sri Lanka</option><option>China</option><option>Other</option></select></div>
+          <div class="f"><label>Surname at birth <span style="font-weight:400;color:var(--hint)">(if different from current)</span></label><span class="hint">Leave blank if same as current surname</span><input type="text" placeholder="Birth surname if different"></div>
+          <div class="f"><label>National identity number</label><span class="hint">Aadhaar / Voter ID / national ID number</span><input type="text" placeholder="e.g. 1234 5678 9012"></div>
+          <div class="f"><label>Nationality at birth <span style="font-weight:400;color:var(--hint)">(if different)</span></label><select><option value="">None / Same as current</option><option>Indian</option><option>Bangladeshi</option><option>Pakistani</option><option>Sri Lankan</option><option>Chinese</option><option>Other</option></select></div>
+          <div class="f"><label>Other nationalities held</label><span class="hint">Dual / multiple citizenship (up to 5)</span><select><option value="">None</option><option>British</option><option>American</option><option>Canadian</option><option>Australian</option><option>German</option><option>French</option><option>Other</option></select></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="slabel">Residence status</div>
+        <div class="f gf" style="margin-bottom:14px"><label>Do you reside in a country different from your nationality? <span class="req">*</span></label><span class="hint">E.g. Indian national living in UAE or UK</span><div class="pills" style="margin-top:7px"><div class="pill" onclick="tpill(this,'permit','show')">Yes, I do</div><div class="pill on" onclick="tpill(this,'permit','hide')">No, same country</div></div></div>
+        <div id="permit" class="hidden"><div class="reveal"><div class="slabel">Residence permit / visa details</div><div class="g2"><div class="f"><label>Permit / visa number</label><span class="hint">Permit allowing you to reside in that country</span><input type="text" placeholder="Residence permit number"></div><div class="f"></div><div class="f"><label>Date of issue</label><input type="date"></div><div class="f"><label>Expiry date</label><input type="date"></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div id="tab2" class="hidden">
+      <div class="tab-head"><div class="tab-title">Employment</div><div class="tab-sub">Your current occupation and employer details — required to demonstrate socio-economic ties to your home country.</div></div>
+      <div class="sec">
+        <div class="slabel">Your occupation</div>
+        <div class="g2">
+          <div class="f"><label>Current profession <span class="req">*</span></label><select id="jobdd" onchange="hjob(this.value)"><option value="">Select profession</option><option value="emp">Employee</option><option value="self">Self-employed</option><option value="student">Student</option><option value="retired">Retired</option><option value="unemployed">Unemployed / seeking work</option><option value="emp">Architect</option><option value="emp">Doctor / Medical professional</option><option value="emp">Engineer</option><option value="emp">Lawyer</option><option value="emp">Teacher / Professor</option><option value="emp">Civil servant</option><option value="self">Business owner</option><option value="emp">IT professional</option><option value="emp">Accountant</option><option value="emp">Journalist / Media</option><option value="emp">Researcher</option><option value="emp">Other</option></select></div>
+          <div class="f"><label>Sector of activity <span class="req">*</span></label><select><option value="">Select sector</option><option>Agriculture</option><option>Arts / Entertainment</option><option>Construction</option><option>Education</option><option>Finance / Banking</option><option>Government</option><option>Healthcare</option><option>Hospitality / Tourism</option><option>IT / Technology</option><option>Legal</option><option>Manufacturing</option><option>Media / Communications</option><option>NGO / Non-profit</option><option>Real Estate</option><option>Research / Science</option><option>Retail / Trade</option><option>Transport / Logistics</option><option>Other</option></select></div>
+        </div>
+      </div>
+      <div id="empsec" class="hidden sec">
+        <div class="slabel">Employer / institution details</div>
+        <div class="g2">
+          <div class="f gf"><label>Name of employer or institution <span class="req">*</span></label><input type="text" placeholder="Company or institution name"></div>
+          <div class="f gf"><label>Address <span class="req">*</span></label><input type="text" placeholder="Street address"></div>
+          <div class="f"><label>Post / PIN code</label><input type="text" placeholder="Post code"></div>
+          <div class="f"><label>City <span class="req">*</span></label><input type="text" placeholder="City"></div>
+          <div class="f"><label>Country <span class="req">*</span></label><select><option value="">Select</option><option selected>India</option><option>Bangladesh</option><option>Nepal</option><option>UAE</option><option>United Kingdom</option><option>Other</option></select></div>
+          <div class="f"><label>Phone <span class="req">*</span></label><span class="hint">International format</span><input type="tel" placeholder="+country code + number"></div>
+          <div class="f"><label>Work email <span class="req">*</span></label><input type="email" placeholder="hr@company.com"></div>
+        </div>
+      </div>
+      <div id="empnote" class="hidden"><div class="info">ℹ️ <span id="empnotetext"></span></div></div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div id="tab3" class="hidden">
+      <div class="tab-head"><div class="tab-title">Family connections</div><div class="tab-sub">Declare any family member with French or EU/EEA/Swiss/UK nationality you are traveling with.</div></div>
+      <div class="sec">
+        <div class="slabel">French national family member</div>
+        <div class="f gf" style="margin-bottom:14px"><label>Are you joining or traveling with a French national family member? <span class="req">*</span></label><span class="hint">A close family member who holds French citizenship</span><div class="pills" style="margin-top:7px"><div class="pill" onclick="tpill(this,'frenchsec','show')">Yes</div><div class="pill on" onclick="tpill(this,'frenchsec','hide')">No</div></div></div>
+        <div id="frenchsec" class="hidden"><div class="reveal"><div class="slabel">French relative details</div><div class="g2"><div class="f"><label>Relationship <span class="req">*</span></label><select><option value="">Select</option><option>Spouse</option><option>Child</option><option>Parent</option><option>Sibling</option><option>Grandparent</option><option>In-law</option><option>Registered partner</option><option>Other</option></select></div><div class="f"><label>Passport / national ID number <span class="req">*</span></label><input type="text" placeholder="Document number"></div><div class="f"><label>Surname(s) <span class="req">*</span></label><input type="text" placeholder="French relative's surname"></div><div class="f"><label>First name(s) <span class="req">*</span></label><input type="text" placeholder="French relative's first name"></div><div class="f"><label>Date of birth <span class="req">*</span></label><div class="dob3"><input type="text" placeholder="DD" maxlength="2"><input type="text" placeholder="MM" maxlength="2"><input type="text" placeholder="YYYY" maxlength="4"></div></div></div></div></div>
+      </div>
+      <div class="sec" style="margin-top:20px">
+        <div class="slabel">EU / EEA / Swiss / UK family member</div>
+        <div class="f gf"><label>Are you joining or traveling with a family member who is an EU (excl. France), EEA, Swiss national, or a UK national beneficiary of the withdrawal agreement? <span class="req">*</span></label><div class="pills" style="margin-top:7px"><div class="pill" onclick="tpill(this,null,null)">Yes</div><div class="pill on" onclick="tpill(this,null,null)">No</div></div></div>
+      </div>
+    </div>
+
+    <!-- TAB 4 -->
+    <div id="tab4" class="hidden">
+      <div class="tab-head"><div class="tab-title">Visa history</div><div class="tab-sub">Previous Schengen visa information — required by the French consulate to assess your application.</div></div>
+      <div class="sec">
+        <div class="slabel">Previous Schengen visa</div>
+        <div class="f gf" style="margin-bottom:14px"><label>Have you received a Schengen visa within the last 59 months? <span class="req">*</span></label><span class="hint">Include any Schengen short-stay visa from any member state</span><div class="pills" style="margin-top:7px"><div class="pill" onclick="tpill(this,'prevsec','show')">Yes, I have</div><div class="pill on" onclick="tpill(this,'prevsec','hide')">No, this is my first</div></div></div>
+        <div id="prevsec" class="hidden"><div class="reveal"><div class="slabel">Previous visa dates</div><div class="g2"><div class="f"><label>Valid from <span class="req">*</span></label><span class="hint">Start date of last Schengen visa</span><input type="date"></div><div class="f"><label>Valid to <span class="req">*</span></label><span class="hint">Expiry date of last Schengen visa</span><input type="date"></div></div></div></div>
+      </div>
+      <div class="sec" style="margin-top:20px">
+        <div class="slabel">Fingerprints</div>
+        <div class="f gf"><label>Have your digital fingerprints previously been taken for a Schengen visa application? <span class="req">*</span></label><span class="hint">Within the last 59 months for any Schengen short-stay visa</span><div class="pills" style="margin-top:7px"><div class="pill" onclick="tpill(this,null,null)">Yes, already taken</div><div class="pill on" onclick="tpill(this,null,null)">No, not yet</div></div></div>
+      </div>
+    </div>
+
+    <!-- TAB 5 -->
+    <div id="tab5" class="hidden">
+      <div class="tab-head"><div class="tab-title">Accommodation &amp; funding</div><div class="tab-sub">Where you will stay in France and how your trip costs will be covered.</div></div>
+      <div class="sec">
+        <div class="slabel">Accommodation in France</div>
+        <div class="cards">
+          <div class="chkcard" id="cc_p" onclick="tcc('p')"><div class="cbox" id="cb_p"><svg width="9" height="7" viewBox="0 0 9 7" id="ck_p" style="display:none"><path d="M1 3.5l2.5 2.5L8 1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="ctitle">A person will be accommodating me</div><div class="chint">Someone is hosting me at their address in France</div></div></div>
+          <div class="chkcard" id="cc_c" onclick="tcc('c')"><div class="cbox" id="cb_c"><svg width="9" height="7" viewBox="0 0 9 7" id="ck_c" style="display:none"><path d="M1 3.5l2.5 2.5L8 1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="ctitle">A company, organisation or establishment</div><div class="chint">A company or institution is hosting or accommodating me</div></div></div>
+          <div class="chkcard" id="cc_h" onclick="tcc('h')"><div class="cbox" id="cb_h"><svg width="9" height="7" viewBox="0 0 9 7" id="ck_h" style="display:none"><path d="M1 3.5l2.5 2.5L8 1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="ctitle">Hotel or other place of accommodation</div><div class="chint">I am staying at a hotel, Airbnb or booked accommodation</div></div></div>
+        </div>
+        <div id="p_r" class="hidden" style="margin-top:12px"><div class="reveal"><div class="slabel">Host person details</div><div class="g2"><div class="f"><label>Surname(s) <span class="req">*</span></label><input type="text" placeholder="Host's surname"></div><div class="f"><label>First name(s) <span class="req">*</span></label><input type="text" placeholder="Host's first name"></div><div class="f gf"><label>Address in France <span class="req">*</span></label><input type="text" placeholder="Street address"></div><div class="f"><label>Post code</label><input type="text" placeholder="French post code"></div><div class="f"><label>City <span class="req">*</span></label><input type="text" placeholder="City"></div><div class="f"><label>Phone <span class="req">*</span></label><input type="tel" placeholder="+33..."></div><div class="f"><label>Email <span class="req">*</span></label><input type="email" placeholder="host@email.com"></div></div></div></div>
+        <div id="h_r" class="hidden" style="margin-top:12px"><div class="reveal"><div class="slabel">Hotel / accommodation details</div><div class="g2"><div class="f gf"><label>Name <span class="req">*</span></label><input type="text" placeholder="Hotel or accommodation name"></div><div class="f gf"><label>Address <span class="req">*</span></label><input type="text" placeholder="Hotel address"></div><div class="f"><label>Post code</label><input type="text" placeholder="Post code"></div><div class="f"><label>City <span class="req">*</span></label><input type="text" placeholder="City"></div><div class="f"><label>Phone <span class="req">*</span></label><input type="tel" placeholder="+33..."></div><div class="f"><label>Email</label><input type="email" placeholder="hotel@email.com"></div></div></div></div>
+      </div>
+      <div class="sec">
+        <div class="slabel">Funding of travel costs</div>
+        <div class="cards">
+          <div class="chkcard" id="cc_s" onclick="tcc('s')"><div class="cbox" id="cb_s"><svg width="9" height="7" viewBox="0 0 9 7" id="ck_s" style="display:none"><path d="M1 3.5l2.5 2.5L8 1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="ctitle">Myself — I am funding my own trip</div><div class="chint">I am financing part or all of my stay costs</div></div></div>
+          <div class="chkcard" id="cc_g" onclick="tcc('g')"><div class="cbox" id="cb_g"><svg width="9" height="7" viewBox="0 0 9 7" id="ck_g" style="display:none"><path d="M1 3.5l2.5 2.5L8 1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="ctitle">By another guarantor</div><div class="chint">Another person is financing part or all of my stay costs</div></div></div>
+        </div>
+        <div id="s_r" class="hidden" style="margin-top:12px"><div class="reveal"><div class="slabel">My means of subsistence <span class="req">*</span></div><div class="pills" style="margin-top:6px"><div class="pill" onclick="tpill(this,null,null)">Accommodation prepaid</div><div class="pill" onclick="tpill(this,null,null)">Transport prepaid</div><div class="pill" onclick="tpill(this,null,null)">Traveller's cheques</div><div class="pill" onclick="tpill(this,null,null)">Credit card</div><div class="pill" onclick="tpill(this,null,null)">Cash</div><div class="pill" onclick="tpill(this,null,null)">Other</div></div></div></div>
+        <div id="g_r" class="hidden" style="margin-top:12px"><div class="reveal"><div class="slabel">Guarantor details</div><div class="g2" style="margin-bottom:14px"><div class="f gf"><label>Guarantor's full name <span class="req">*</span></label><input type="text" placeholder="Full name of the guarantor"></div></div><div class="slabel">Guarantor's means of support <span class="req">*</span></div><div class="pills" style="margin-top:6px"><div class="pill" onclick="tpill(this,null,null)">All expenses covered</div><div class="pill" onclick="tpill(this,null,null)">Accommodation provided</div><div class="pill" onclick="tpill(this,null,null)">Transport paid</div><div class="pill" onclick="tpill(this,null,null)">Cash</div><div class="pill" onclick="tpill(this,null,null)">Other</div></div></div></div>
+      </div>
+      <div class="sec">
+        <div class="slabel">Form completed by (if not the applicant)</div>
+        <div class="info">ℹ️ &nbsp;Only complete this section if someone else is filling this form on your behalf.</div>
+        <div class="g2">
+          <div class="f"><label>Name(s)</label><input type="text" placeholder="Agent / representative surname"></div>
+          <div class="f"><label>First name(s)</label><input type="text" placeholder="Agent first name"></div>
+          <div class="f gf"><label>Address</label><input type="text" placeholder="Agent's address"></div>
+          <div class="f"><label>Post code</label><input type="text" placeholder="Post code"></div>
+          <div class="f"><label>City</label><input type="text" placeholder="City"></div>
+          <div class="f"><label>Country</label><select><option value="">Select</option><option selected>India</option><option>France</option><option>Other</option></select></div>
+          <div class="f"><label>Phone</label><input type="tel" placeholder="+country code + number"></div>
+          <div class="f"><label>Email</label><input type="email" placeholder="agent@email.com"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="fhint">Fields marked <span style="color:var(--red)">*</span> are required &nbsp;·&nbsp; All data encrypted &amp; secure</div>
+    <div class="fbtns">
+      <button class="btn-save">Save &amp; resume later</button>
+      <button class="btn-back hidden" id="btnb" onclick="nav(-1)">← Back</button>
+      <button class="btn-next" id="btnn" onclick="nav(1)">Save &amp; continue →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let cur=0,tot=6;
+function render(){
+  for(let i=0;i<tot;i++){const p=document.getElementById('tab'+i);if(p)p.className=i===cur?'':'hidden';const s=document.querySelector('[data-t="'+i+'"]');if(s)s.className='stab'+(i===cur?' active':(i<cur?' done':''));}
+  document.getElementById('btnb').className=cur>0?'btn-back':'btn-back hidden';
+  const bn=document.getElementById('btnn');
+  if(cur===tot-1){bn.textContent='Submit application ✓';bn.className='btn-sub';}else{bn.textContent='Save & continue →';bn.className='btn-next';}
+  document.getElementById('pfill').style.width=Math.round((cur/(tot-1))*100)+'%';
+  document.getElementById('pctlbl').textContent='Step '+(cur+1)+' of '+tot;
+}
+function nav(d){
+  if(d===1&&cur===tot-1){success();return;}
+  if(cur+d>=0&&cur+d<tot){cur+=d;render();document.getElementById('fbody').scrollTop=0;}
+}
+function goTab(i){cur=i;render();}
+function tpill(el,sid,act){const g=el.parentElement;g.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');if(sid){const t=document.getElementById(sid);if(t){if(act==='show')t.classList.remove('hidden');else t.classList.add('hidden');}}}
+function hjob(v){
+  const es=document.getElementById('empsec'),en=document.getElementById('empnote'),et=document.getElementById('empnotetext');
+  es.className=(!v||v==='retired'||v==='unemployed')?'hidden sec':'sec';
+  if(v==='student'){en.className='';et.textContent='As a student, fill in your school or university details in the employer section above.';}
+  else if(v==='retired'||v==='unemployed'){en.className='';et.textContent='Please ensure bank statements and proof of pension / income are ready for your appointment.';}
+  else en.className='hidden';
+}
+const cs={};
+function tcc(id){
+  cs[id]=!cs[id];
+  const c=document.getElementById('cc_'+id),b=document.getElementById('cb_'+id),k=document.getElementById('ck_'+id),r=document.getElementById(id+'_r');
+  c.className='chkcard'+(cs[id]?' on':'');b.className='cbox'+(cs[id]?' on':'');
+  if(k)k.style.display=cs[id]?'block':'none';
+  if(r){if(cs[id])r.classList.remove('hidden');else r.classList.add('hidden');}
+}
+function success(){
+  document.getElementById('formwrap').innerHTML='<div class="topbar" style="padding:0 32px"><div class="topbar-inner" style="padding:16px 0"><div class="flag-chip"><span>🇫🇷 France Schengen Visa</span></div><span class="appname">Application complete</span></div><div class="pbar"><div class="pfill" style="width:100%"></div></div></div><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 36px;text-align:center"><div style="width:62px;height:62px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px">✅</div><div style="font-size:22px;font-weight:800;color:#002D72;margin-bottom:9px">Application submitted!</div><div style="font-size:13px;color:#6B7280;max-width:440px;line-height:1.7;margin:0 auto 28px">Your France Schengen visa application has been recorded in full. A confirmation email will be sent with your appointment booking details.</div><div style="background:#F6F7FB;border-radius:12px;padding:20px 26px;text-align:left;width:100%;max-width:480px"><p style="font-size:10px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px">Your next steps</p><div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:#002D72;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div><span style="font-size:13px;color:#6B7280">Book your appointment at VFS Global or TLScontact nearest to you.</span></div><div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:#002D72;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div><span style="font-size:13px;color:#6B7280">Gather all supporting documents — passport, photos, bank statements, insurance, ITR, salary slips, accommodation proof.</span></div><div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:#002D72;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div><span style="font-size:13px;color:#6B7280">Bring originals + photocopies translated into French or English.</span></div><div style="display:flex;gap:10px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:#002D72;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div><span style="font-size:13px;color:#6B7280">Pay visa fee at centre — €80 adults · €40 children 6–12 yrs · Free under 6.</span></div></div></div>';
+}
+</script>
+</body>
+</html>
